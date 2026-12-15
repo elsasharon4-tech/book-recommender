@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Recommender</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+    input[type=text] { width: 70%; padding: 8px; }
+    button { padding: 8px 14px; }
+    .book { border: 1px solid #ccc; border-radius: 6px; padding: 10px; margin: 10px 0; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Book Recommender</h1>
+  <p>Type a book you liked and get 5 similar books.</p>
+
+  <form method="POST">
+    <input type="text" name="title" placeholder="e.g. Gone Girl" value="{{ query }}">
+    <button type="submit">Recommend</button>
+  </form>
+
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+
+  {% if matched %}
+    <h2>Because you liked: {{ matched }}</h2>
+    {% for book in results %}
+      <div class="book">
+        <strong>{{ book.title }}</strong><br>
+        by {{ book.authors }}<br>
+        Rating: {{ book.average_rating }}
+      </div>
+    {% endfor %}
+  {% endif %}
+</body>
+</html>
