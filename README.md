@@ -65,6 +65,10 @@ Roadmap
 Dataset
 
 Uses the Goodbooks-10k dataset by Zygmunt Zając, which contains about 10,000 popular books and their reader tags and ratings. Please see the dataset's repository for its license and terms.
+# LIVE-DEMO
+LINK:https://book-recommender-0dfi.onrender.com
+"Hosted on a free plan, so the first load may take about a minute."
+
 
 What I learned
 How text can be turned into vectors and compared with cosine similarity
